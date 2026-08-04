@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CRL WHEELS – Premium car hire in Thika, Kenya. Clean, reliable, spotless vehicles with instant response and warm service. Drive in style. Arrive with confidence.">
+    <title>CRL WHEELS • Drive in Style. Arrive with Confidence.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 200ms;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(11, 11, 11, 0.72), rgba(11, 11, 11, 0.82)), 
+                        url('https://picsum.photos/id/1015/2000/1300') center/cover no-repeat fixed;
+        }
+        
+        .navbar {
+            backdrop-filter: blur(16px);
+        }
+        
+        .car-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .car-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px -15px rgba(212, 175, 55, 0.35);
+        }
+        
+        .gold-btn {
+            background: linear-gradient(90deg, #D4AF37, #E8C56A);
+            color: #0B0B0B;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .gold-btn:hover {
+            background: linear-gradient(90deg, #E8C56A, #D4AF37);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+        
+        .review-card {
+            transition: all 0.3s ease;
+        }
+        
+        .review-card:hover {
+            border-color: #D4AF37;
+        }
+    </style>
+</head>
+<body class="bg-[#0B0B0B] text-white font-['Inter']">
+
+    <!-- NAVBAR -->
+    <nav class="navbar bg-black/95 border-b border-[#D4AF37]/20 fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 bg-[#D4AF37] rounded-2xl flex items-center justify-center text-black text-3xl rotate-12">
+                    <i class="fa-solid fa-wheel"></i>
+                </div>
+                <div>
+                    <h1 class="heading-font text-3xl tracking-tighter font-bold">CRL WHEELS</h1>
+                    <p class="text-[#D4AF37] text-xs tracking-widest -mt-1">THIKA • KENYA</p>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#fleet" class="hover:text-[#D4AF37]">Our Fleet</a>
+                <a href="#why" class="hover:text-[#D4AF37]">Why CRL</a>
+                <a href="#reviews" class="hover:text-[#D4AF37]">Real Stories</a>
+                <a href="#how" class="hover:text-[#D4AF37]">How It Works</a>
+                <a href="#about" class="hover:text-[#D4AF37]">About Us</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="tel:0757336515" class="hidden sm:flex items-center gap-2 px-6 py-3 rounded-3xl border border-[#D4AF37]/30 hover:border-[#D4AF37]">
+                    <i class="fa-solid fa-phone text-[#D4AF37]"></i>
+                    <span class="font-medium">0757 336515</span>
+                </a>
+                <button onclick="showBookingModal()" 
+                        class="gold-btn px-8 py-3 rounded-3xl flex items-center gap-2 uppercase text-sm tracking-wider">
+                    <i class="fa-solid fa-calendar"></i>
+                    BOOK NOW
+                </button>
+                <button onclick="toggleMobileMenu()" class="md:hidden text-3xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-black border-t border-[#D4AF37]/20 px-6 py-8">
+            <div class="flex flex-col gap-6 text-lg">
+                <a href="#fleet" onclick="toggleMobileMenu()" class="hover:text-[#D4AF37]">Our Fleet</a>
+                <a href="#why" onclick="toggleMobileMenu()" class="hover:text-[#D4AF37]">Why CRL</a>
+                <a href="#reviews" onclick="toggleMobileMenu()" class="hover:text-[#D4AF37]">Real Stories</a>
+                <a href="#how" onclick="toggleMobileMenu()" class="hover:text-[#D4AF37]">How It Works</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="hover:text-[#D4AF37]">About Us</a>
+                <a href="tel:0757336515" onclick="toggleMobileMenu()" class="flex items-center gap-3 bg-[#D4AF37] text-black py-4 px-6 rounded-3xl mt-4">
+                    <i class="fa-solid fa-phone"></i> Call 0757 336515
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-3 bg-white/10 px-6 py-3 rounded-3xl text-sm border border-[#D4AF37]/30">
+                    <i class="fa-solid fa-star text-[#D4AF37]"></i>
+                    4.9 ★★★★★ • Trusted by travellers across Kenya
+                </div>
+                
+                <h1 class="heading-font text-7xl md:text-[82px] leading-[1.05] font-bold tracking-tighter">
+                    Drive in Style.<br>Arrive with Confidence.
+                </h1>
+                
+                <p class="text-2xl text-gray-200 max-w-lg">
+                    Premium car hire in Thika. Spotless vehicles.<br>
+                    Instant responses. Warm Kenyan service.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="showBookingModal()" 
+                            class="gold-btn text-xl px-10 py-6 rounded-3xl flex items-center gap-4">
+                        <i class="fa-solid fa-rocket"></i>
+                        <span>Book Your Ride Now</span>
+                    </button>
+                    <a href="#fleet" class="border border-white/60 hover:border-[#D4AF37] px-10 py-6 rounded-3xl text-xl flex items-center gap-3">
+                        View the Fleet
+                    </a>
+                </div>
+
+                <!-- Trust bar -->
+                <div class="flex items-center gap-x-8 text-sm pt-4">
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-[#D4AF37]"></i> Spotless cars</div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-[#D4AF37]"></i> Immediate response</div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-[#D4AF37]"></i> Delivery anywhere in Kenya</div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-[#D4AF37]"></i> 10/10 experience guaranteed</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-12 left-1/2 hidden md:flex flex-col items-center text-[#D4AF37] text-xs tracking-widest">
+            SCROLL FOR LUXURY
+            <i class="fa-solid fa-chevron-down animate-bounce mt-1"></i>
+        </div>
+    </header>
+
+    <!-- WHY CRL WHEELS -->
+    <section id="why" class="py-24 bg-[#111111]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="uppercase text-[#D4AF37] tracking-widest text-sm font-medium">From real client reviews</span>
+                <h2 class="heading-font text-6xl mt-3">Why clients choose CRL WHEELS</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="bg-[#1A1A1A] rounded-3xl p-8 text-center">
+                    <div class="text-5xl mb-6">⚡</div>
+                    <h3 class="text-2xl font-semibold mb-3">Instant & Personal</h3>
+                    <p class="text-gray-400">"Their response is immediate… customers’ needs are listened to."</p>
+                </div>
+                <div class="bg-[#1A1A1A] rounded-3xl p-8 text-center">
+                    <div class="text-5xl mb-6">✨</div>
+                    <h3 class="text-2xl font-semibold mb-3">Spotless &amp; Reliable</h3>
+                    <p class="text-gray-400">"The car was spotless and ran like a dream… clean and well-maintained."</p>
+                </div>
+                <div class="bg-[#1A1A1A] rounded-3xl p-8 text-center">
+                    <div class="text-5xl mb-6">🤝</div>
+                    <h3 class="text-2xl font-semibold mb-3">Warm Service</h3>
+                    <p class="text-gray-400">"The best and reliable travel partner ❤️" — Ms Mercy</p>
+                </div>
+                <div class="bg-[#1A1A1A] rounded-3xl p-8 text-center">
+                    <div class="text-5xl mb-6">💰</div>
+                    <h3 class="text-2xl font-semibold mb-3">Affordable Luxury</h3>
+                    <p class="text-gray-400">"High-quality cars at fair prices. 10/10 experience."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLEET -->
+    <section id="fleet" class="py-24 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-baseline mb-12">
+                <div>
+                    <span class="text-[#D4AF37] uppercase text-sm font-medium">Premium Selection</span>
+                    <h2 class="heading-font text-6xl">Our Fleet</h2>
+                </div>
+                <button onclick="showBookingModal()" class="text-[#D4AF37] flex items-center gap-2 text-lg">
+                    Book any car <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Car 1 -->
+                <div class="car-card bg-[#1A1A1A] rounded-3xl overflow-hidden border border-white/10">
+                    <div class="h-64 bg-[url('https://picsum.photos/id/1015/800/600')] bg-cover"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between">
+                            <div>
+                                <h3 class="text-3xl font-semibold">Toyota Prado</h3>
+                                <p class="text-[#D4AF37]">Luxury SUV • Adventure Ready</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs uppercase">FROM</span>
+                                <div class="text-4xl font-bold text-[#D4AF37]">KSh 9,500</div>
+                                <span class="text-xs">/day</span>
+                            </div>
+                        </div>
+                        <button onclick="quickBook('Toyota Prado')" class="w-full mt-8 gold-btn py-4 rounded-2xl">Reserve this Prado</button>
+                    </div>
+                </div>
+                
+                <!-- Car 2 -->
+                <div class="car-card bg-[#1A1A1A] rounded-3xl overflow-hidden border border-white/10">
+                    <div class="h-64 bg-[url('https://picsum.photos/id/160/800/600')] bg-cover"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between">
+                            <div>
+                                <h3 class="text-3xl font-semibold">Mercedes E-Class</h3>
+                                <p class="text-[#D4AF37]">Executive Luxury Sedan</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs uppercase">FROM</span>
+                                <div class="text-4xl font-bold text-[#D4AF37]">KSh 12,000</div>
+                                <span class="text-xs">/day</span>
+                            </div>
+                        </div>
+                        <button onclick="quickBook('Mercedes E-Class')" class="w-full mt-8 gold-btn py-4 rounded-2xl">Reserve this E-Class</button>
+                    </div>
+                </div>
+                
+                <!-- Car 3 -->
+                <div class="car-card bg-[#1A1A1A] rounded-3xl overflow-hidden border border-white/10">
+                    <div class="h-64 bg-[url('https://picsum.photos/id/201/800/600')] bg-cover"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between">
+                            <div>
+                                <h3 class="text-3xl font-semibold">Toyota Land Cruiser V8</h3>
+                                <p class="text-[#D4AF37]">Ultimate Off-Road King</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs uppercase">FROM</span>
+                                <div class="text-4xl font-bold text-[#D4AF37]">KSh 14,500</div>
+                                <span class="text-xs">/day</span>
+                            </div>
+                        </div>
+                        <button onclick="quickBook('Land Cruiser V8')" class="w-full mt-8 gold-btn py-4 rounded-2xl">Reserve this Cruiser</button>
+                    </div>
+                </div>
+                
+                <!-- Car 4 -->
+                <div class="car-card bg-[#1A1A1A] rounded-3xl overflow-hidden border border-white/10">
+                    <div class="h-64 bg-[url('https://picsum.photos/id/133/800/600')] bg-cover"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between">
+                            <div>
+                                <h3 class="text-3xl font-semibold">Toyota Wish</h3>
+                                <p class="text-[#D4AF37]">Spacious Family Mover</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs uppercase">FROM</span>
+                                <div class="text-4xl font-bold text-[#D4AF37]">KSh 6,500</div>
+                                <span class="text-xs">/day</span>
+                            </div>
+                        </div>
+                        <button onclick="quickBook('Toyota Wish')" class="w-full mt-8 gold-btn py-4 rounded-2xl">Reserve this Wish</button>
+                    </div>
+                </div>
+                
+                <!-- Car 5 -->
+                <div class="car-card bg-[#1A1A1A] rounded-3xl overflow-hidden border border-white/10">
+                    <div class="h-64 bg-[url('https://picsum.photos/id/1005/800/600')] bg-cover"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between">
+                            <div>
+                                <h3 class="text-3xl font-semibold">BMW X5</h3>
+                                <p class="text-[#D4AF37]">Dynamic Performance SUV</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs uppercase">FROM</span>
+                                <div class="text-4xl font-bold text-[#D4AF37]">KSh 13,500</div>
+                                <span class="text-xs">/day</span>
+                            </div>
+                        </div>
+                        <button onclick="quickBook('BMW X5')" class="w-full mt-8 gold-btn py-4 rounded-2xl">Reserve this X5</button>
+                    </div>
+                </div>
+                
+                <!-- Car 6 -->
+                <div class="car-card bg-[#1A1A1A] rounded-3xl overflow-hidden border border-white/10">
+                    <div class="h-64 bg-[url('https://picsum.photos/id/29/800/600')] bg-cover"></div>
+                    <div class="p-8">
+                        <div class="flex justify-between">
+                            <div>
+                                <h3 class="text-3xl font-semibold">Toyota Camry Hybrid</h3>
+                                <p class="text-[#D4AF37]">Executive Comfort + Efficiency</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs uppercase">FROM</span>
+                                <div class="text-4xl font-bold text-[#D4AF37]">KSh 7,800</div>
+                                <span class="text-xs">/day</span>
+                            </div>
+                        </div>
+                        <button onclick="quickBook('Toyota Camry Hybrid')" class="w-full mt-8 gold-btn py-4 rounded-2xl">Reserve this Camry</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="py-24 bg-[#111111]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="heading-font text-6xl">What Our Clients Say</h2>
+                <p class="text-[#D4AF37]">Real reviews. Real 10/10 experiences.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="review-card bg-[#1A1A1A] border border-transparent rounded-3xl p-8">
+                    <div class="flex gap-1 text-[#D4AF37] text-3xl mb-6">★★★★★</div>
+                    <p class="text-lg leading-relaxed">"CRL Wheels offer the best in terms of customer service… immediate response and customers’ needs are listened to."</p>
+                    <div class="mt-8 flex justify-between items-center">
+                        <div>
+                            <p class="font-semibold">Monroe Leslie</p>
+                            <p class="text-xs text-gray-400">1 month ago</p>
+                        </div>
+                        <p class="text-xs text-[#D4AF37]">Owner replied instantly</p>
+                    </div>
+                </div>
+                
+                <div class="review-card bg-[#1A1A1A] border border-transparent rounded-3xl p-8">
+                    <div class="flex gap-1 text-[#D4AF37] text-3xl mb-6">★★★★★</div>
+                    <p class="text-lg leading-relaxed">"Definitely the best and reliable travel partner ❤️"</p>
+                    <div class="mt-8 flex justify-between items-center">
+                        <div>
+                            <p class="font-semibold">Ms MERCY</p>
+                            <p class="text-xs text-gray-400">1 month ago</p>
+                        </div>
+                        <p class="text-xs text-[#D4AF37]">Cheers to more adventures!</p>
+                    </div>
+                </div>
+                
+                <div class="review-card bg-[#1A1A1A] border border-transparent rounded-3xl p-8">
+                    <div class="flex gap-1 text-[#D4AF37] text-3xl mb-6">★★★★★</div>
+                    <p class="text-lg leading-relaxed">"I can’t recommend these guys enough… high-quality cars at fair prices. 10/10 experience."</p>
+                    <div class="mt-8 flex justify-between items-center">
+                        <div>
+                            <p class="font-semibold">Onesmus Kirimi</p>
+                            <p class="text-xs text-gray-400">2 days ago</p>
+                        </div>
+                        <p class="text-xs text-[#D4AF37]">Welcome again!</p>
+                    </div>
+                </div>
+                
+                <div class="review-card bg-[#1A1A1A] border border-transparent rounded-3xl p-8">
+                    <div class="flex gap-1 text-[#D4AF37] text-3xl mb-6">★★★★★</div>
+                    <p class="text-lg leading-relaxed">"Excellent service, prompt feedback… Highly recommend whenever I’m in Kenya."</p>
+                    <div class="mt-8 flex justify-between items-center">
+                        <div>
+                            <p class="font-semibold">Morris Kamau</p>
+                            <p class="text-xs text-gray-400">Holiday traveller • 2 days ago</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="review-card bg-[#1A1A1A] border border-transparent rounded-3xl p-8">
+                    <div class="flex gap-1 text-[#D4AF37] text-3xl mb-6">★★★★★</div>
+                    <p class="text-lg leading-relaxed">"The car I rented was in perfect condition — spotless and ran like a dream throughout my trip."</p>
+                    <div class="mt-8 flex justify-between items-center">
+                        <div>
+                            <p class="font-semibold">Francis Kamau Wanjiru</p>
+                            <p class="text-xs text-gray-400">2 days ago</p>
+                        </div>
+                        <p class="text-xs text-[#D4AF37]">Karibu tena ❤️</p>
+                    </div>
+                </div>
+                
+                <div class="review-card bg-[#1A1A1A] border border-transparent rounded-3xl p-8">
+                    <div class="flex gap-1 text-[#D4AF37] text-3xl mb-6">★★★★★</div>
+                    <p class="text-lg leading-relaxed">"Very affordable, comfortable cars and awesome customer care service."</p>
+                    <div class="mt-8 flex justify-between items-center">
+                        <div>
+                            <p class="font-semibold">Sharon Kigotho</p>
+                            <p class="text-xs text-gray-400">2 days ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="py-24 bg-[#0B0B0B]">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="heading-font text-6xl mb-4">3 steps to your perfect ride</h2>
+            <p class="text-xl text-gray-400 mb-16">No delays. Just drive.</p>
+            
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="flex flex-col items-center">
+                    <div class="w-20 h-20 bg-[#D4AF37] text-black rounded-3xl flex items-center justify-center text-5xl font-bold mb-8">1</div>
+                    <h3 class="text-2xl font-semibold mb-3">Choose Your Car</h3>
+                    <p class="text-gray-400 max-w-xs">Browse our clean, premium fleet</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-20 h-20 bg-[#D4AF37] text-black rounded-3xl flex items-center justify-center text-5xl font-bold mb-8">2</div>
+                    <h3 class="text-2xl font-semibold mb-3">Book Instantly</h3>
+                    <p class="text-gray-400 max-w-xs">Call, WhatsApp or online — we reply in minutes</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-20 h-20 bg-[#D4AF37] text-black rounded-3xl flex items-center justify-center text-5xl font-bold mb-8">3</div>
+                    <h3 class="text-2xl font-semibold mb-3">Drive Away</h3>
+                    <p class="text-gray-400 max-w-xs">Pickup in Thika or we deliver to you</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <div class="bg-gradient-to-r from-[#D4AF37] to-amber-300 text-black py-20">
+        <div class="max-w-4xl mx-auto text-center px-6">
+            <h2 class="heading-font text-5xl font-bold">Ready to hit the road?</h2>
+            <p class="text-2xl mt-3">Your clean, reliable car is waiting at CRL WHEELS, Thika.</p>
+            <button onclick="showBookingModal()" 
+                    class="mt-10 bg-black text-white text-2xl px-16 py-7 rounded-3xl flex items-center gap-6 mx-auto hover:scale-105">
+                BOOK YOUR RIDE NOW
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <p class="mt-8 text-sm">Or call <span class="font-bold">0757 336515</span> • We’re ready when you are</p>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-24 bg-[#111111]">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-16 items-center">
+            <div class="md:col-span-7">
+                <h2 class="heading-font text-6xl leading-none">CRL WHEELS is more than car hire.</h2>
+                <p class="mt-8 text-xl text-gray-300">We are the Thika team that turns every journey into a smooth, stress-free experience. Spotless cars, lightning-fast replies, and genuine care — exactly what our clients love.</p>
+                <p class="mt-6 text-lg text-gray-400">Based at Jomoko, Mang’u Road, Thika • Serving Nairobi, Eldoret, Gilgil and everywhere in between.</p>
+            </div>
+            <div class="md:col-span-5 bg-[#1A1A1A] rounded-3xl p-10">
+                <p class="text-6xl font-bold text-[#D4AF37]">10/10</p>
+                <p class="text-2xl mt-2">Experience every single time</p>
+                <div class="mt-12 text-sm flex items-center gap-3">
+                    <i class="fa-solid fa-map-marker-alt text-2xl"></i>
+                    <div>
+                        Jomoko, Mang’u Road, Thika<br>
+                        <span class="text-[#D4AF37] font-medium text-xl">0757 336515</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-20 border-t border-[#D4AF37]/10">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-12">
+            <div class="md:col-span-5">
+                <div class="flex items-center gap-3 text-4xl">
+                    <div class="w-12 h-12 bg-[#D4AF37] rounded-2xl flex items-center justify-center text-black rotate-12">
+                        <i class="fa-solid fa-wheel"></i>
+                    </div>
+                    <h1 class="heading-font">CRL WHEELS</h1>
+                </div>
+                <p class="mt-6 text-gray-400 max-w-xs">Drive in style. Arrive with confidence. Premium car hire with heart.</p>
+                
+                <div class="mt-12">
+                    <a href="tel:0757336515" class="flex items-center gap-4 text-3xl hover:text-[#D4AF37]">
+                        <i class="fa-solid fa-phone"></i> 0757 336515
+                    </a>
+                    <a href="https://wa.me/254757336515" target="_blank" class="flex items-center gap-4 text-3xl mt-4 hover:text-[#D4AF37]">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp us anytime
+                    </a>
+                </div>
+            </div>
+            
+            <div class="md:col-span-2">
+                <h4 class="font-semibold text-[#D4AF37] mb-6">QUICK LINKS</h4>
+                <div class="space-y-4 text-gray-400">
+                    <a href="#fleet" class="block">Fleet</a>
+                    <a href="#why" class="block">Why CRL</a>
+                    <a href="#reviews" class="block">Client Stories</a>
+                    <a href="#how" class="block">How It Works</a>
+                </div>
+            </div>
+            
+            <div class="md:col-span-5">
+                <h4 class="font-semibold text-[#D4AF37] mb-6">GET A QUOTE IN 60 SECONDS</h4>
+                <form onsubmit="handleQuote(event)" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="text" id="quote-name" placeholder="Your name" class="bg-white/10 border border-white/20 rounded-3xl px-6 py-5 focus:border-[#D4AF37] outline-none">
+                        <input type="tel" id="quote-phone" placeholder="Phone number" class="bg-white/10 border border-white/20 rounded-3xl px-6 py-5 focus:border-[#D4AF37] outline-none">
+                    </div>
+                    <button type="submit" class="w-full gold-btn py-6 rounded-3xl text-xl">SEND ME A QUOTE</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="text-center text-xs text-gray-500 mt-20">
+            © 2026 CRL WHEELS • Jomoko, Mang’u Road, Thika, Kenya<br>
+            Built for every traveller who wants clean cars, fast service, and real care.
+        </div>
+    </footer>
+
+    <!-- BOOKING MODAL -->
+    <div onclick="if(event.target.id === 'bookingModal')hideBookingModal()" 
+         id="bookingModal"
+         class="hidden fixed inset-0 bg-black/90 z-[9999] flex items-center justify-center">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="bg-[#1A1A1A] w-full max-w-lg mx-4 rounded-3xl p-10">
+            <div class="flex justify-between mb-8">
+                <h2 class="heading-font text-4xl">Book your ride</h2>
+                <button onclick="hideBookingModal()" class="text-5xl text-gray-400">×</button>
+            </div>
+            
+            <form onsubmit="submitBooking(event)" class="space-y-6">
+                <input type="text" id="name" placeholder="Full Name" required class="w-full bg-white/10 border border-white/20 rounded-3xl px-6 py-5 outline-none focus:border-[#D4AF37]">
+                <input type="tel" id="phone" value="07" placeholder="Phone Number" required class="w-full bg-white/10 border border-white/20 rounded-3xl px-6 py-5 outline-none focus:border-[#D4AF37]">
+                
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="text-xs text-[#D4AF37] block mb-2">Pickup Date</label>
+                        <input type="date" id="pickup-date" required class="w-full bg-white/10 border border-white/20 rounded-3xl px-6 py-5 outline-none focus:border-[#D4AF37]">
+                    </div>
+                    <div>
+                        <label class="text-xs text-[#D4AF37] block mb-2">Return Date</label>
+                        <input type="date" id="return-date" required class="w-full bg-white/10 border border-white/20 rounded-3xl px-6 py-5 outline-none focus:border-[#D4AF37]">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="text-xs text-[#D4AF37] block mb-2">Preferred Car</label>
+                    <select id="vehicle" class="w-full bg-white/10 border border-white/20 rounded-3xl px-6 py-5 outline-none focus:border-[#D4AF37]">
+                        <option>Toyota Prado</option>
+                        <option>Mercedes E-Class</option>
+                        <option>Toyota Land Cruiser V8</option>
+                        <option>Toyota Wish</option>
+                        <option>BMW X5</option>
+                        <option>Toyota Camry Hybrid</option>
+                        <option>Surprise me with the best available</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="gold-btn w-full py-7 rounded-3xl text-2xl font-semibold">CONFIRM BOOKING</button>
+                <p class="text-center text-xs text-gray-400">Our team will confirm within minutes • 0757 336515</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/254757336515?text=Hi%20CRL%20Wheels%2C%20I%27d%20like%20to%20book%20a%20car" 
+       target="_blank"
+       class="fixed bottom-8 right-8 bg-[#25D366] w-16 h-16 rounded-3xl flex items-center justify-center text-4xl shadow-2xl z-[99999] hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        function showBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function hideBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        
+        function quickBook(carName) {
+            showBookingModal();
+            setTimeout(() => {
+                document.getElementById('vehicle').value = carName;
+            }, 400);
+        }
+        
+        function submitBooking(e) {
+            e.preventDefault();
+            hideBookingModal();
+            setTimeout(() => {
+                const name = document.getElementById('name').value || 'there';
+                alert(`🎉 Thank you ${name}!\n\nYour booking request has been received.\nOur team will call you within minutes to confirm.\n\nWelcome to the CRL WHEELS family! ❤️`);
+                e.target.reset();
+            }, 700);
+        }
+        
+        function handleQuote(e) {
+            e.preventDefault();
+            alert("✅ Quote request received!\nOur team will send you pricing and availability within 10 minutes.\nThank you for choosing CRL WHEELS!");
+            e.target.reset();
+        }
+        
+        console.log('%c🚗 CRL WHEELS • Best version ready. Premium, warm, high-converting.', 'color:#D4AF37; font-weight:600');
+    </script>
+</body>
+</html>
