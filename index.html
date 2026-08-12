@@ -71,6 +71,192 @@
             color: white;
         }
 
+        @media (max-width: 767px) {
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                overflow-x: hidden;
+            }
+
+            .navbar {
+                backdrop-filter: blur(10px);
+            }
+
+            .brand-lockup {
+                gap: 0.65rem;
+            }
+
+            .brand-lockup .brand-icon {
+                width: 2.5rem;
+                height: 2.5rem;
+                font-size: 1.2rem;
+            }
+
+            .brand-lockup h1 {
+                font-size: clamp(1.1rem, 5vw, 1.8rem);
+            }
+
+            .brand-lockup p {
+                font-size: 0.58rem;
+                letter-spacing: 0.15rem;
+            }
+
+            .hero-bg {
+                background-attachment: scroll;
+                min-height: 100svh;
+            }
+
+            .hero-inner {
+                padding-top: 1rem;
+            }
+
+            .hero-badge {
+                display: inline-flex;
+                width: auto;
+                max-width: 100%;
+                font-size: 0.7rem;
+                padding: 0.7rem 0.9rem;
+                border-radius: 999px;
+            }
+
+            .hero-title {
+                font-size: clamp(2.8rem, 14vw, 4.4rem);
+                line-height: 0.96;
+            }
+
+            .hero-subtitle {
+                font-size: 1.08rem;
+                line-height: 1.7;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero-actions > * {
+                width: 100%;
+                justify-content: center;
+                font-size: 0.98rem;
+                padding: 1rem 1.2rem;
+            }
+
+            .hero-trust {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+                font-size: 0.78rem;
+            }
+
+            section {
+                padding-top: 5rem !important;
+                padding-bottom: 5rem !important;
+            }
+
+            h2.heading-font {
+                font-size: clamp(2.3rem, 10vw, 4rem) !important;
+                line-height: 1.1 !important;
+            }
+
+            .fleet-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .fleet-header button {
+                font-size: 1rem;
+            }
+
+            .car-card .car-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .car-card h3 {
+                font-size: clamp(1.5rem, 7vw, 2.1rem);
+            }
+
+            .car-card .price-box {
+                text-align: left;
+            }
+
+            .car-card .price-box .value {
+                font-size: 2.2rem;
+            }
+
+            .review-card {
+                padding: 1.5rem;
+            }
+
+            .review-card p {
+                font-size: 1rem;
+            }
+
+            .step-card {
+                gap: 1rem;
+            }
+
+            .step-card .step-badge {
+                width: 4rem;
+                height: 4rem;
+                font-size: 2rem;
+                border-radius: 1.25rem;
+            }
+
+            .cta-box h2 {
+                font-size: clamp(2.2rem, 9vw, 3.5rem);
+            }
+
+            .cta-box p {
+                font-size: 1.1rem;
+            }
+
+            .cta-box button {
+                width: 100%;
+                justify-content: center;
+                font-size: 1.05rem;
+                padding: 1.2rem 1.5rem;
+            }
+
+            .footer-block {
+                text-align: left;
+            }
+
+            .footer-contact a {
+                font-size: clamp(1.3rem, 5vw, 2rem);
+            }
+
+            .quote-form .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-panel {
+                max-width: calc(100% - 1rem);
+                padding: 1.25rem;
+            }
+
+            .booking-panel h2 {
+                font-size: 2.1rem;
+            }
+
+            .booking-form-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .floating-whatsapp {
+                width: 3.5rem;
+                height: 3.5rem;
+                right: 1rem;
+                bottom: 1rem;
+                font-size: 1.8rem;
+            }
+        }
+
     </style>
 </head>
 <body class="bg-[#0B0B0B] text-white font-['Inter']">
@@ -78,8 +264,8 @@
     <!-- NAVBAR -->
     <nav class="navbar bg-black/95 border-b border-[#D4AF37]/20 fixed w-full z-50">
         <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-11 h-11 bg-[#D4AF37] rounded-2xl flex items-center justify-center text-black text-3xl rotate-12">
+            <div class="brand-lockup flex items-center gap-3">
+                <div class="brand-icon w-11 h-11 bg-[#D4AF37] rounded-2xl flex items-center justify-center text-black text-3xl rotate-12">
                     <i class="fa-solid fa-wheel"></i>
                 </div>
                 <div>
@@ -129,23 +315,23 @@
 
     <!-- HERO -->
     <header class="hero-bg min-h-screen flex items-center pt-20">
-        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+        <div class="hero-inner max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
             <div class="space-y-8">
-                <div class="inline-flex items-center gap-3 bg-white/10 px-6 py-3 rounded-3xl text-sm border border-[#D4AF37]/30">
+                <div class="hero-badge inline-flex items-center gap-3 bg-white/10 px-6 py-3 rounded-3xl text-sm border border-[#D4AF37]/30">
                     <i class="fa-solid fa-star text-[#D4AF37]"></i>
                     4.9 ★★★★★ • Trusted by travellers across Kenya
                 </div>
                 
-                <h1 class="heading-font text-7xl md:text-[82px] leading-[1.05] font-bold tracking-tighter">
+                <h1 class="hero-title heading-font text-7xl md:text-[82px] leading-[1.05] font-bold tracking-tighter">
                     Drive in Style.<br>Arrive with Confidence.
                 </h1>
                 
-                <p class="text-2xl text-gray-200 max-w-lg">
+                <p class="hero-subtitle text-2xl text-gray-200 max-w-lg">
                     Premium car hire in Thika. Spotless vehicles.<br>
                     Instant responses. Warm Kenyan service.
                 </p>
                 
-                <div class="flex flex-wrap gap-4">
+                <div class="hero-actions flex flex-wrap gap-4">
                     <button onclick="showBookingModal()" 
                             class="gold-btn text-xl px-10 py-6 rounded-3xl flex items-center gap-4">
                         <i class="fa-solid fa-rocket"></i>
@@ -157,7 +343,7 @@
                 </div>
 
                 <!-- Trust bar -->
-                <div class="flex items-center gap-x-8 text-sm pt-4">
+                <div class="hero-trust flex items-center gap-x-8 text-sm pt-4">
                     <div class="flex items-center gap-2"><i class="fa-solid fa-check text-[#D4AF37]"></i> Spotless cars</div>
                     <div class="flex items-center gap-2"><i class="fa-solid fa-check text-[#D4AF37]"></i> Immediate response</div>
                     <div class="flex items-center gap-2"><i class="fa-solid fa-check text-[#D4AF37]"></i> Delivery anywhere in Kenya</div>
@@ -208,7 +394,7 @@
     <!-- FLEET -->
     <section id="fleet" class="py-24 bg-black">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="flex justify-between items-baseline mb-12">
+            <div class="fleet-header flex justify-between items-baseline mb-12">
                 <div>
                     <span class="text-[#D4AF37] uppercase text-sm font-medium">Premium Selection</span>
                     <h2 class="heading-font text-6xl">Our Fleet</h2>
@@ -223,14 +409,14 @@
                 <div class="car-card bg-[#1A1A1A] rounded-3xl overflow-hidden border border-white/10">
                     <div class="h-64 bg-[url('https://picsum.photos/id/1015/800/600')] bg-cover"></div>
                     <div class="p-8">
-                        <div class="flex justify-between">
+                        <div class="car-header flex justify-between">
                             <div>
                                 <h3 class="text-3xl font-semibold">Toyota Prado</h3>
                                 <p class="text-[#D4AF37]">Luxury SUV • Adventure Ready</p>
                             </div>
-                            <div class="text-right">
+                            <div class="price-box text-right">
                                 <span class="text-xs uppercase">FROM</span>
-                                <div class="text-4xl font-bold text-[#D4AF37]">KSh 9,500</div>
+                                <div class="value text-4xl font-bold text-[#D4AF37]">KSh 9,500</div>
                                 <span class="text-xs">/day</span>
                             </div>
                         </div>
@@ -242,14 +428,14 @@
                 <div class="car-card bg-[#1A1A1A] rounded-3xl overflow-hidden border border-white/10">
                     <div class="h-64 bg-[url('https://picsum.photos/id/160/800/600')] bg-cover"></div>
                     <div class="p-8">
-                        <div class="flex justify-between">
+                        <div class="car-header flex justify-between">
                             <div>
                                 <h3 class="text-3xl font-semibold">Mercedes E-Class</h3>
                                 <p class="text-[#D4AF37]">Executive Luxury Sedan</p>
                             </div>
-                            <div class="text-right">
+                            <div class="price-box text-right">
                                 <span class="text-xs uppercase">FROM</span>
-                                <div class="text-4xl font-bold text-[#D4AF37]">KSh 12,000</div>
+                                <div class="value text-4xl font-bold text-[#D4AF37]">KSh 12,000</div>
                                 <span class="text-xs">/day</span>
                             </div>
                         </div>
@@ -261,14 +447,14 @@
                 <div class="car-card bg-[#1A1A1A] rounded-3xl overflow-hidden border border-white/10">
                     <div class="h-64 bg-[url('https://picsum.photos/id/201/800/600')] bg-cover"></div>
                     <div class="p-8">
-                        <div class="flex justify-between">
+                        <div class="car-header flex justify-between">
                             <div>
                                 <h3 class="text-3xl font-semibold">Toyota Land Cruiser V8</h3>
                                 <p class="text-[#D4AF37]">Ultimate Off-Road King</p>
                             </div>
-                            <div class="text-right">
+                            <div class="price-box text-right">
                                 <span class="text-xs uppercase">FROM</span>
-                                <div class="text-4xl font-bold text-[#D4AF37]">KSh 14,500</div>
+                                <div class="value text-4xl font-bold text-[#D4AF37]">KSh 14,500</div>
                                 <span class="text-xs">/day</span>
                             </div>
                         </div>
@@ -280,14 +466,14 @@
                 <div class="car-card bg-[#1A1A1A] rounded-3xl overflow-hidden border border-white/10">
                     <div class="h-64 bg-[url('https://picsum.photos/id/133/800/600')] bg-cover"></div>
                     <div class="p-8">
-                        <div class="flex justify-between">
+                        <div class="car-header flex justify-between">
                             <div>
                                 <h3 class="text-3xl font-semibold">Toyota Wish</h3>
                                 <p class="text-[#D4AF37]">Spacious Family Mover</p>
                             </div>
-                            <div class="text-right">
+                            <div class="price-box text-right">
                                 <span class="text-xs uppercase">FROM</span>
-                                <div class="text-4xl font-bold text-[#D4AF37]">KSh 6,500</div>
+                                <div class="value text-4xl font-bold text-[#D4AF37]">KSh 6,500</div>
                                 <span class="text-xs">/day</span>
                             </div>
                         </div>
@@ -299,14 +485,14 @@
                 <div class="car-card bg-[#1A1A1A] rounded-3xl overflow-hidden border border-white/10">
                     <div class="h-64 bg-[url('https://picsum.photos/id/1005/800/600')] bg-cover"></div>
                     <div class="p-8">
-                        <div class="flex justify-between">
+                        <div class="car-header flex justify-between">
                             <div>
                                 <h3 class="text-3xl font-semibold">BMW X5</h3>
                                 <p class="text-[#D4AF37]">Dynamic Performance SUV</p>
                             </div>
-                            <div class="text-right">
+                            <div class="price-box text-right">
                                 <span class="text-xs uppercase">FROM</span>
-                                <div class="text-4xl font-bold text-[#D4AF37]">KSh 13,500</div>
+                                <div class="value text-4xl font-bold text-[#D4AF37]">KSh 13,500</div>
                                 <span class="text-xs">/day</span>
                             </div>
                         </div>
@@ -318,14 +504,14 @@
                 <div class="car-card bg-[#1A1A1A] rounded-3xl overflow-hidden border border-white/10">
                     <div class="h-64 bg-[url('https://picsum.photos/id/29/800/600')] bg-cover"></div>
                     <div class="p-8">
-                        <div class="flex justify-between">
+                        <div class="car-header flex justify-between">
                             <div>
                                 <h3 class="text-3xl font-semibold">Toyota Camry Hybrid</h3>
                                 <p class="text-[#D4AF37]">Executive Comfort + Efficiency</p>
                             </div>
-                            <div class="text-right">
+                            <div class="price-box text-right">
                                 <span class="text-xs uppercase">FROM</span>
-                                <div class="text-4xl font-bold text-[#D4AF37]">KSh 7,800</div>
+                                <div class="value text-4xl font-bold text-[#D4AF37]">KSh 7,800</div>
                                 <span class="text-xs">/day</span>
                             </div>
                         </div>
@@ -425,18 +611,18 @@
             <p class="text-xl text-gray-400 mb-16">No delays. Just drive.</p>
             
             <div class="grid md:grid-cols-3 gap-12">
-                <div class="flex flex-col items-center">
-                    <div class="w-20 h-20 bg-[#D4AF37] text-black rounded-3xl flex items-center justify-center text-5xl font-bold mb-8">1</div>
+                <div class="step-card flex flex-col items-center">
+                    <div class="step-badge w-20 h-20 bg-[#D4AF37] text-black rounded-3xl flex items-center justify-center text-5xl font-bold mb-8">1</div>
                     <h3 class="text-2xl font-semibold mb-3">Choose Your Car</h3>
                     <p class="text-gray-400 max-w-xs">Browse our clean, premium fleet</p>
                 </div>
-                <div class="flex flex-col items-center">
-                    <div class="w-20 h-20 bg-[#D4AF37] text-black rounded-3xl flex items-center justify-center text-5xl font-bold mb-8">2</div>
+                <div class="step-card flex flex-col items-center">
+                    <div class="step-badge w-20 h-20 bg-[#D4AF37] text-black rounded-3xl flex items-center justify-center text-5xl font-bold mb-8">2</div>
                     <h3 class="text-2xl font-semibold mb-3">Book Instantly</h3>
                     <p class="text-gray-400 max-w-xs">Call, WhatsApp or online — we reply in minutes</p>
                 </div>
-                <div class="flex flex-col items-center">
-                    <div class="w-20 h-20 bg-[#D4AF37] text-black rounded-3xl flex items-center justify-center text-5xl font-bold mb-8">3</div>
+                <div class="step-card flex flex-col items-center">
+                    <div class="step-badge w-20 h-20 bg-[#D4AF37] text-black rounded-3xl flex items-center justify-center text-5xl font-bold mb-8">3</div>
                     <h3 class="text-2xl font-semibold mb-3">Drive Away</h3>
                     <p class="text-gray-400 max-w-xs">Pickup in Thika or we deliver to you</p>
                 </div>
@@ -445,7 +631,7 @@
     </section>
 
     <!-- FINAL CTA -->
-    <div class="bg-gradient-to-r from-[#D4AF37] to-amber-300 text-black py-20">
+    <div class="cta-box bg-gradient-to-r from-[#D4AF37] to-amber-300 text-black py-20">
         <div class="max-w-4xl mx-auto text-center px-6">
             <h2 class="heading-font text-5xl font-bold">Ready to hit the road?</h2>
             <p class="text-2xl mt-3">Your clean, reliable car is waiting at CRL WHEELS, Thika.</p>
@@ -483,7 +669,7 @@
     <!-- FOOTER -->
     <footer class="bg-black py-20 border-t border-[#D4AF37]/10">
         <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-12">
-            <div class="md:col-span-5">
+            <div class="footer-block md:col-span-5">
                 <div class="flex items-center gap-3 text-4xl">
                     <div class="w-12 h-12 bg-[#D4AF37] rounded-2xl flex items-center justify-center text-black rotate-12">
                         <i class="fa-solid fa-wheel"></i>
@@ -492,7 +678,7 @@
                 </div>
                 <p class="mt-6 text-gray-400 max-w-xs">Drive in style. Arrive with confidence. Premium car hire with heart.</p>
                 
-                <div class="mt-12">
+                <div class="mt-12 footer-contact">
                     <a href="tel:0757336515" class="flex items-center gap-4 text-3xl hover:text-[#D4AF37]">
                         <i class="fa-solid fa-phone"></i> 0757 336515
                     </a>
@@ -514,7 +700,7 @@
             
             <div class="md:col-span-5">
                 <h4 class="font-semibold text-[#D4AF37] mb-6">GET A QUOTE IN 60 SECONDS</h4>
-                <form onsubmit="handleQuote(event)" class="space-y-4">
+                <form onsubmit="handleQuote(event)" class="quote-form space-y-4">
                     <div class="grid grid-cols-2 gap-4">
                         <input type="text" id="quote-name" placeholder="Your name" class="bg-white/10 border border-white/20 rounded-3xl px-6 py-5 focus:border-[#D4AF37] outline-none">
                         <input type="tel" id="quote-phone" placeholder="Phone number" class="bg-white/10 border border-white/20 rounded-3xl px-6 py-5 focus:border-[#D4AF37] outline-none">
@@ -535,7 +721,7 @@
          id="bookingModal"
          class="hidden fixed inset-0 bg-black/90 z-[9999] flex items-center justify-center">
         <div onclick="event.stopImmediatePropagation()" 
-             class="bg-[#1A1A1A] w-full max-w-lg mx-4 rounded-3xl p-10">
+             class="booking-panel bg-[#1A1A1A] w-full max-w-lg mx-4 rounded-3xl p-10">
             <div class="flex justify-between mb-8">
                 <h2 class="heading-font text-4xl">Book your ride</h2>
                 <button onclick="hideBookingModal()" class="text-5xl text-gray-400">×</button>
@@ -545,11 +731,7 @@
                 <input type="text" id="name" placeholder="Full Name" required class="w-full bg-white/10 border border-white/20 rounded-3xl px-6 py-5 outline-none focus:border-[#D4AF37]">
                 <input type="tel" id="phone" value="07" placeholder="Phone Number" required class="w-full bg-white/10 border border-white/20 rounded-3xl px-6 py-5 outline-none focus:border-[#D4AF37]">
                 
-                <div class="grid grid-cols-2 gap-6">
-                    <div>
-                        <label class="text-xs text-[#D4AF37] block mb-2">Pickup Date</label>
-                        <input type="date" id="pickup-date" required class="w-full bg-white/10 border border-white/20 rounded-3xl px-6 py-5 outline-none focus:border-[#D4AF37]">
-                    </div>
+                <div class="booking-form-grid grid grid-cols-2 gap-6">
                     <div>
                         <label class="text-xs text-[#D4AF37] block mb-2">Return Date</label>
                         <input type="date" id="return-date" required class="w-full bg-white/10 border border-white/20 rounded-3xl px-6 py-5 outline-none focus:border-[#D4AF37]">
@@ -578,7 +760,7 @@
     <!-- Floating WhatsApp -->
     <a href="https://wa.me/254757336515?text=Hi%20CRL%20Wheels%2C%20I%27d%20like%20to%20book%20a%20car" 
        target="_blank"
-       class="fixed bottom-8 right-8 bg-[#25D366] w-16 h-16 rounded-3xl flex items-center justify-center text-4xl shadow-2xl z-[99999] hover:scale-110">
+       class="floating-whatsapp fixed bottom-8 right-8 bg-[#25D366] w-16 h-16 rounded-3xl flex items-center justify-center text-4xl shadow-2xl z-[99999] hover:scale-110">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
